@@ -18,15 +18,15 @@ If you edit the docs, run `npx vitest run src/docs.drift.test.ts`. It checks tha
 certain numbers in README, HANDOFF and ARCHITECTURE match the code, and it depends
 on exact phrasings like "8 divisions" and "140 slots".
 
-## ⚠️ Housekeeping: branch cleanup pending (2026-08-31)
+## ⚠️ Housekeeping: branch cleanup pending (2026-08-31, rechecked 2026-12-08)
 
 A branch audit across twelve repos found **nothing here worth merging** and no
-open PRs. This repo was the cleanest of the twelve. The remote has eighteen stale
-`claude/*` branches. Seventeen are already fully contained in `main`, and one has
+open PRs. This repo was the cleanest of the twelve. The remote has nineteen stale
+`claude/*` branches. Eighteen are already fully contained in `main`, and one has
 a commit of its own (see below), which is why this says "worth merging" and not
 "unmerged".
 
-Their pull requests were merged with **merge commits**, so each of the seventeen
+Their pull requests were merged with **merge commits**, so each of the eighteen
 tips is an ancestor of `main` and `git rev-list --count origin/main..<branch>` is
 zero. The only thing keeping them around is the repository setting mentioned at
 the end. Check each one with `git merge-base --is-ancestor <branch> origin/main`
@@ -46,6 +46,7 @@ git push origin --delete claude/nfl-visuals-enhancement-cespem      # was 963ae2
 git push origin --delete claude/plant-health-visual-indicators-mt7d55 # was 078d25f
 git push origin --delete claude/real-source-approach-2mte9z         # was 3f55dc8
 git push origin --delete claude/repo-metadata-kopscy                # was bfab5ce
+git push origin --delete claude/repo-text-de-jankify-lnthp4         # was f37bca4
 git push origin --delete claude/shipping-docs-checklist-oc14q9      # was f47d0a4
 git push origin --delete claude/test-real-world-data-sources-h724dx # was 7dea782
 git push origin --delete claude/textures-details-xzztig             # was 12d42b8
@@ -75,6 +76,10 @@ Recreating any of the others is just `git push origin <sha>:refs/heads/<branch>`
 
 Turning on **Settings → General → "Automatically delete head branches"** stops
 these piling up.
+
+A cloud Claude session can't do any of this for you. Its GitHub proxy refuses
+remote branch deletes and repository settings writes (checked 2026-12-08), so run
+these from your own machine.
 
 ## Something you don't need to rediscover
 
