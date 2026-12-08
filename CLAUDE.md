@@ -64,8 +64,8 @@ merge, so there's no count quoted here. Ask git.)
 That makes it the one deletion you **can't freely undo**. For the others the
 commits live in `main` anyway, so the branch can be recreated from history at any
 time. `85082bd` exists nowhere else, and once the branch is gone the commit is
-unreferenced and will eventually be garbage-collected. If in doubt, keep a copy
-first:
+unreferenced and will eventually be garbage-collected. Matt decided on
+2026-12-08 to keep a copy, so run this **before** the delete list above:
 
 ```
 git fetch origin claude/keep-going-1tev9a
